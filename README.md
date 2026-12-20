@@ -2,6 +2,10 @@
 
 Turns a genuine Arduino Uno R3 (the kind with an **ATmega16U2** USB chip, not a CH340 clone) into a USB HID keyboard that runs a small automation once per plug-in.
 
+## Youtube tutorial 
+
+https://youtu.be/jkv-4oQs1-M
+
 ## Downloads
 
 Before you start, get these:
