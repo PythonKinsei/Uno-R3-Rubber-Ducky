@@ -122,6 +122,38 @@ Repeat step 1 (short the pins → flash `Arduino-usbserial-uno.hex` in FLIP → 
 | Alt | `0x04` |
 | Win/Cmd | `0x08` |
 
+## Customizing
+
+### Changing the URL
+
+Find this line near the bottom of `setup()`:
+
+```cpp
+typeString("start https://www.youtube.com/watch?v=vo5dAbV0HsQ&list=RDvo5dAbV0HsQ&start_radio=1\n");
+```
+
+Replace the URL between `start ` and the trailing `\n` with whatever link you want opened. Keep the `start ` prefix (it tells `cmd` to launch the link in the default browser) and the `\n` at the end (it presses Enter so the command actually runs).
+
+`typeString()` only knows how to type a specific set of characters — letters, digits, space, and `. - _ / : = & ?`. If your URL uses a character that isn't in that list (like `%`, `+`, or `#`), add a new line to the `if/else if` chain inside `typeString()` with its HID code, following the same pattern as the existing ones.
+
+### Changing the delays
+
+There are two kinds of delay in the sketch, and they do different jobs:
+
+- **`delay(5000)` at the start of `setup()`** — gives Windows time to recognize the Uno as a new USB keyboard before anything is typed. If you shorten this too much, the first keystroke gets sent before Windows is listening and is lost. Safe to increase if it's unreliable on your PC; risky to decrease much below ~3000.
+- **`delay(300)` after opening Run, and `delay(600)` after typing `cmd`** — give each window time to actually open before the next command is typed into it. If text starts appearing partially in the wrong window (e.g. `cmd` gets typed into the Run box before it's gone, or the `start` command fires before Command Prompt has finished opening), increase the relevant delay. Slower PCs need longer waits here.
+- **`delay(2)` twice inside `tapKey()`** — controls typing speed: how long each key is held, and the gap before the next one. `2` is close to the practical minimum; going lower risks dropped or jumbled characters. If typing comes out garbled, raise it to `5` or `10`.
+
+### Running something other than a URL
+
+The sketch doesn't have to open a link. Since it's typing into Command Prompt, you can replace the `typeString("start https://...")` line with any command, for example:
+
+```cpp
+typeString("echo Hello!\n");             // prints text
+typeString("notepad\n");                 // opens Notepad
+typeString("start chrome\n");            // opens Chrome with no specific page
+```
+
 ## Credits
 
 Keyboard/restore firmware based on Darran Hunt's Arduino HID firmware project.
