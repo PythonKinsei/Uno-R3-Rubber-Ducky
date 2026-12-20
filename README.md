@@ -140,7 +140,7 @@ Replace the URL between `start ` and the trailing `\n` with whatever link you wa
 
 There are two kinds of delay in the sketch, and they do different jobs:
 
-- **`delay(5000)` at the start of `setup()`** — gives Windows time to recognize the Uno as a new USB keyboard before anything is typed. If you shorten this too much, the first keystroke gets sent before Windows is listening and is lost. Safe to increase if it's unreliable on your PC; risky to decrease much below ~3000.
+- **`delay(100000)` at the start of `setup()`** — gives Windows time to recognize the Uno as a new USB keyboard before anything is typed and also allows the person time to login, so the code uploads after the computer has been unlocked. If you shorten this too much, the first keystroke gets sent before Windows is listening and is lost. Safe to increase if it's unreliable on your PC; risky to decrease much below ~3000.
 - **`delay(300)` after opening Run, and `delay(600)` after typing `cmd`** — give each window time to actually open before the next command is typed into it. If text starts appearing partially in the wrong window (e.g. `cmd` gets typed into the Run box before it's gone, or the `start` command fires before Command Prompt has finished opening), increase the relevant delay. Slower PCs need longer waits here.
 - **`delay(2)` twice inside `tapKey()`** — controls typing speed: how long each key is held, and the gap before the next one. `2` is close to the practical minimum; going lower risks dropped or jumbled characters. If typing comes out garbled, raise it to `5` or `10`.
 
